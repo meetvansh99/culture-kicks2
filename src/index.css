@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* 1. Global Settings */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Custom Utilities */
+@layer utilities {
+
+  /* --- Floating Animation (Fixed: No Rotation) --- */
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px); /* Sirf upar jayega */
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* --- Marquee Animation --- */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  /* --- Outline Text Effect --- */
+  .stroke-text {
+    -webkit-text-stroke: 2px #e5e7eb; /* Light Grey Border */
+    color: transparent;
+  }
+}
+
+/* --- ANIMATED BACKGROUND GRID --- */
+@keyframes grid-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 60px 60px; /* Size match hona chahiye */
+  }
+}
+
+.animate-grid-flow {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  animation: grid-move 3s linear infinite;
+  /* Perspective effect ke liye thoda blur add kar sakte hain */
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
